@@ -361,6 +361,26 @@ $ docker compose up -d --wait
   </div>
 </section>
 
+<section id="build" class="dark">
+  <div class="wrap columns">
+    <div>
+      <p class="label">Build or buy</p>
+      <h2 class="medium">Couldn’t I build this myself?</h2>
+      <p>You could. With AI, upload and download work in an afternoon. What takes longer are the days when something goes wrong, and the years after that.</p>
+      <p class="note">More than 900 automated tests check with every build that stechak keeps its promises, also on days like these.</p>
+      <p class="sum">A year of stechak costs about as much as two or three days of a developer. If you can build it in that time and look after it for years, build it. If not, why bother?</p>
+    </div>
+    <dl class="wide days">
+      <div><dt>The server crashes in the middle of an upload.</dt><dd>The file never shows up as complete, and stechak removes what was left behind.</dd></div>
+      <div><dt>The connection drops, and your application sends the same invoice again.</dt><dd>With an <code>Idempotency-Key</code>, it is stored once and keeps its ID.</dd></div>
+      <div><dt>The store fails halfway through a deletion.</dt><dd>Nobody gets the file any more, and stechak finishes the deletion later.</dd></div>
+      <div><dt>Someone uploads an HTML page with a script inside.</dt><dd>It never opens in the browser. You can only download it.</dd></div>
+      <div><dt>A customer asks whether their contract is really gone.</dt><dd>The ID still says when it was deleted, and by whom.</dd></div>
+      <div><dt>Three years later, a library inside has a security hole.</dt><dd>You get a new version. Finding and fixing it is our work.</dd></div>
+    </dl>
+  </div>
+</section>
+
 <section id="pilot" class="wrap">
   <p class="label">Pilot customers</p>
   <h2>Be one of the first.</h2>
