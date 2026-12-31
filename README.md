@@ -7,7 +7,7 @@ These are plain files without a build step. GitHub Pages serves the `main` branc
 | Path | Content |
 | --- | --- |
 | `index.html` | The start page |
-| `story/` | Three questions about files, one at a time. Runs in the browser only |
+| `story/` | How an application ends up with a file service of its own, one request at a time. Runs in the browser only |
 | `impressum/`, `datenschutz/` | The legal pages, in German |
 | `style.css`, `tabs.js` | The design, and the tabs of the start page |
 | `images/`, `fonts/` | Everything the pages load. Nothing comes from other sites, and the privacy policy says so |
