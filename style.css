@@ -65,6 +65,10 @@ nav { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; font-s
 nav a { padding: 10px 0; color: var(--ink); text-decoration: none; }
 nav a:not(.button):hover { text-decoration: underline; text-underline-offset: 5px; }
 nav .button { min-height: 44px; padding: 0 20px; color: var(--paper); font-weight: 500; }
+nav .github { display: flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; margin-inline: -10px; padding: 0; }
+nav .github:hover { color: var(--moss-dark); }
+/* next to the logo, so that it doesn't take a line of its own */
+@media (max-width: 768px) { .bar { position: relative; } nav .github { position: absolute; top: 12px; right: clamp(16px, 4vw, 48px); } }
 
 /* ---- Hero ---- */
 .hero { padding-block: clamp(48px, 6vw, 80px) clamp(56px, 6vw, 88px); display: flex; flex-wrap: wrap; align-items: center; gap: 72px; }
@@ -203,6 +207,8 @@ footer .wrap { padding-block: clamp(56px, 6vw, 80px) 40px; }
 .links a:hover { color: var(--paper); }
 .imprint { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-top: 64px; padding-top: 24px; border-top: 1px solid #36383D; font-size: 13.5px; color: #9A9CA2; }
 .imprint .logo { color: var(--paper); font-size: 20px; }
+.imprint p a { color: var(--on-dark); }
+.imprint p a:hover { color: var(--paper); }
 
 /* ---- Impressum and Datenschutz ---- */
 .legal { max-width: 760px; }
