@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three questions about files · stechak</title>
+<meta name="description" content="Three questions that every business application with files has to answer one day. Guess first, then see what a bucket says and what stechak says.">
+<meta property="og:title" content="Where did the contract go?">
+<meta property="og:description" content="Three questions about files. Guess first, then see the answer.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="stechak">
+<meta property="og:url" content="https://stechak.dev/story/">
+<meta property="og:image" content="https://stechak.dev/images/preview.png">
+<meta name="theme-color" content="#E0B48A">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="story.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="story.js" defer></script>
+</head>
+<body class="story">
+
+<!-- Drawings used more than once -->
+<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+  <symbol id="rosette" viewBox="-20 -20 40 40" overflow="visible">
+    <path id="petal" d="M0 0 C6 -5 6 -11 0 -16 C-6 -11 -6 -5 0 0 Z"/>
+    <use href="#petal" transform="rotate(60)"/><use href="#petal" transform="rotate(120)"/><use href="#petal" transform="rotate(180)"/><use href="#petal" transform="rotate(240)"/><use href="#petal" transform="rotate(300)"/>
+  </symbol>
+  <symbol id="stone" viewBox="0 0 160 212" overflow="visible">
+    <path d="M7 5 L114 2 L158 46 L155 210 L2 210 L1 105 Z" fill="#D8D2C4" stroke="#2B2D31" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M114 2 V46 H158 Z" fill="#B9B09C" stroke="#2B2D31" stroke-width="5" stroke-linejoin="round"/>
+    <circle cx="78" cy="103" r="46" fill="none" stroke="#57534A" stroke-width="2.5"/>
+    <use href="#rosette" x="28" y="53" width="100" height="100" fill="#6F8550" stroke="#2B2D31"/>
+  </symbol>
+  <symbol id="sheet" viewBox="0 0 160 212" overflow="visible">
+    <path d="M3 3 H113 L157 47 V209 H3 Z" fill="#FFF" stroke="#2B2D31" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M113 3 V47 H157 Z" fill="#E4DFD4" stroke="#2B2D31" stroke-width="5" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="gap" viewBox="0 0 160 212" overflow="visible">
+    <path d="M3 3 H113 L157 47 V209 H3 Z" fill="none" stroke="#2B2D31" stroke-width="4" stroke-dasharray="11 10" opacity=".6"/>
+  </symbol>
+  <symbol id="photo-sheet" viewBox="0 0 160 212" overflow="visible">
+    <use href="#sheet"/>
+    <rect x="22" y="66" width="116" height="92" fill="#BFDCE8"/><rect x="22" y="130" width="116" height="28" fill="#8FA9AE"/>
+    <rect x="38" y="96" width="42" height="42" fill="#BC9767"/><rect x="55" y="96" width="8" height="42" fill="#4690B0"/><rect x="88" y="110" width="28" height="28" fill="#A7865A"/><rect x="99" y="110" width="6" height="28" fill="#4690B0"/>
+  </symbol>
+</svg>
+
+<header>
+  <a class="logo" href="../" aria-label="stechak, to the start page"><img src="../icon.svg" width="24" height="30" alt="">stechak</a>
+  <nav class="steps" aria-label="Questions">
+    <a href="#invoice" aria-label="Question 1 of 3"></a>
+    <a href="#contract" aria-label="Question 2 of 3"></a>
+    <a href="#photo" aria-label="Question 3 of 3"></a>
+    <a href="#end" aria-label="The end"></a>
+  </nav>
+  <a class="out" href="../">Skip<span> to the product</span></a>
+</header>
+
+<main>
+
+<section class="scene clay" id="invoice">
+  <div class="ask">
+    <div class="words">
+      <h1 tabindex="-1">Which invoice does your customer get?</h1>
+      <p>In March, your application stores <b>invoice.pdf</b> and sends the customer a link. In April, it stores another file with the same name.</p>
+      <p><b>Now the customer opens the link from March.</b></p>
+      <div class="choices">
+        <button type="button">The one from March</button>
+        <button type="button">The one from April</button>
+        <button type="button">An error</button>
+      </div>
+    </div>
+    <svg class="picture" viewBox="0 0 520 400" role="img" aria-label="Two invoices, both named invoice.pdf. The one from March is over 1,200 euros, the one from April over 1,450 euros.">
+      <rect class="ground" y="352" width="520" height="48"/>
+      <use href="#sheet" x="62" y="120" width="176" height="233"/><use href="#sheet" x="282" y="120" width="176" height="233"/>
+      <g text-anchor="middle"><g class="big"><text x="150" y="222">March</text><text x="370" y="222">April</text></g><g class="mid"><text x="150" y="262">€1,200</text><text x="370" y="262">€1,450</text></g>
+      <g class="mono"><text x="150" y="322">invoice.pdf</text><text x="370" y="322">invoice.pdf</text></g></g>
+      <path d="M150 40 V94 M136 80 L150 95 L164 80" fill="none" stroke="#2B2D31" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><text class="mid" x="174" y="66">the link</text>
+    </svg>
+  </div>
+  <div class="tell">
+    <div class="words">
+      <p class="said" hidden></p>
+      <h2 tabindex="-1">It depends on where the files are.</h2>
+      <p>In a bucket, a file is found by its name, and a second one with the same name replaces the first. In stechak, every file gets <b>an ID of its own</b>, and nothing is ever replaced.</p>
+      <p class="fair">To be fair: a bucket can keep old versions, if somebody switched that on and your application remembers which one it meant.</p>
+      <a class="button" href="#contract">Next question</a>
+    </div>
+    <div class="compare2">
+      <figure>
+        <figcaption>A bucket alone</figcaption>
+        <svg viewBox="0 0 240 236" aria-hidden="true"><use href="#gap" x="22" y="12" width="150" height="199"/><use href="#sheet" x="66" y="37" width="150" height="199"/><g text-anchor="middle"><text class="big" x="141" y="128">April</text><text class="mid" x="141" y="164">€1,450</text></g></svg>
+        <div class="card"><b>The one from April</b><p>It has replaced the one from March.</p></div>
+      </figure>
+      <figure>
+        <figcaption>With stechak</figcaption>
+        <svg viewBox="0 0 240 236" aria-hidden="true"><use href="#stone" x="4" y="50" width="140" height="186"/><use href="#stone" x="154" y="122" width="86" height="114"/><g text-anchor="middle"><text class="id" x="72" y="216">0b8f6c1e</text></g><path d="M72 4 V36 M62 27 L72 37 L82 27" fill="none" stroke="#2B2D31" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text class="mid" x="92" y="26">the link</text></svg>
+        <div class="card good"><b>The one from March</b><p>Both are there, each with its own ID.</p></div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="scene moss" id="contract">
+  <div class="ask">
+    <div class="words">
+      <h1 tabindex="-1">Where did the contract go?</h1>
+      <p>A customer asks for a contract from last year. Your application still knows where it was, but the file isn’t there any more.</p>
+      <p><b>What do you tell the customer?</b></p>
+      <div class="choices">
+        <button type="button">Somebody deleted it</button>
+        <button type="button">It has another name now</button>
+        <button type="button">We never had it</button>
+      </div>
+    </div>
+    <svg class="picture" viewBox="0 0 520 400" role="img" aria-label="A shelf with files. In the middle, one is missing.">
+      <rect class="ground" y="352" width="520" height="48"/>
+      <use href="#sheet" x="22" y="186" width="126" height="167"/><use href="#sheet" x="372" y="186" width="126" height="167"/>
+      <g stroke="#B9B09C" stroke-width="6" stroke-linecap="round"><path d="M44 256 H124 M44 276 H124 M44 296 H100 M394 256 H474 M394 276 H474 M394 296 H450"/></g>
+      <use href="#gap" x="172" y="120" width="176" height="233"/><text class="huge" x="260" y="282" text-anchor="middle">?</text>
+    </svg>
+  </div>
+  <div class="tell">
+    <div class="words">
+      <p class="said" hidden></p>
+      <h2 tabindex="-1">With a bucket, you would be guessing.</h2>
+      <p>It only knows what is there. stechak removes the content of a deleted file for good, but <b>keeps its ID, the time and who deleted it</b>. So you can still give an answer years later.</p>
+      <p class="fair">To be fair: a bucket can write a log of every access, if somebody switched that on in time.</p>
+      <a class="button" href="#photo">Next question</a>
+    </div>
+    <div class="compare2">
+      <figure>
+        <figcaption>A bucket alone</figcaption>
+        <svg viewBox="0 0 240 236" aria-hidden="true"><use href="#gap" x="45" y="37" width="150" height="199"/><text class="huge" x="120" y="180" text-anchor="middle">?</text></svg>
+        <div class="card"><b>Not found</b><p>Deleted? Renamed? Never stored? The bucket can’t tell.</p></div>
+      </figure>
+      <figure>
+        <figcaption>With stechak</figcaption>
+        <svg viewBox="0 0 240 236" aria-hidden="true"><use href="#stone" x="45" y="37" width="150" height="199"/><text class="id" x="118" y="216" text-anchor="middle">4afe8b99</text></svg>
+        <div class="card good"><b>Deleted</b><p>On 14 March 2026, by the application “Contracts”.</p></div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="scene stone" id="photo">
+  <div class="ask">
+    <div class="words">
+      <h1 tabindex="-1">How many copies are there now?</h1>
+      <p>Your application uploads a large photo. It arrives, but the connection breaks off before the answer does.</p>
+      <p><b>So the application sends the photo again.</b></p>
+      <div class="choices">
+        <button type="button">One</button>
+        <button type="button">Two</button>
+        <button type="button">Hard to say</button>
+      </div>
+    </div>
+    <svg class="picture" viewBox="0 0 520 400" role="img" aria-label="A photo on its way to the store. The way back is interrupted.">
+      <rect class="ground" y="352" width="520" height="48"/>
+      <use href="#photo-sheet" x="26" y="150" width="152" height="201"/>
+      <path d="M352 352 V176 L372 156 H476 L496 176 V352 Z" fill="#6F8550" stroke="#2B2D31" stroke-width="5" stroke-linejoin="round"/><path d="M372 212 H476 M372 262 H476 M372 312 H476" stroke="#2B2D31" stroke-width="5" stroke-linecap="round"/>
+      <g fill="none" stroke="#2B2D31" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M200 208 H328 M312 193 L329 208 L312 223"/><path d="M328 288 H292 M236 288 H200 M216 273 L199 288 L216 303"/><path d="M252 274 L276 302 M276 274 L252 302" stroke="#A5411C"/></g>
+      <g class="mid" text-anchor="middle"><text x="262" y="186">photo.jpg</text><text x="262" y="340">no answer</text></g>
+    </svg>
+  </div>
+  <div class="tell">
+    <div class="words">
+      <p class="said" hidden></p>
+      <h2 tabindex="-1">With stechak, one. For sure.</h2>
+      <p>Your application sends <b>a key of its own</b> with each upload, one that stays the same when it tries again. When the same key arrives again, stechak recognizes the photo and answers with the ID it already has.</p>
+      <p class="fair">To be fair: some buckets can refuse a name that is taken, if your application asks for that every time.</p>
+      <a class="button" href="#end">And now?</a>
+    </div>
+    <div class="compare2">
+      <figure>
+        <figcaption>A bucket alone</figcaption>
+        <svg viewBox="0 0 240 236" aria-hidden="true"><use href="#photo-sheet" x="10" y="58" width="118" height="156"/><use href="#photo-sheet" x="112" y="80" width="118" height="156"/></svg>
+        <div class="card"><b>One or two</b><p>A new name for each try makes two. The same name replaces the first.</p></div>
+      </figure>
+      <figure>
+        <figcaption>With stechak</figcaption>
+        <svg viewBox="0 0 240 236" aria-hidden="true"><use href="#stone" x="45" y="37" width="150" height="199"/><text class="id" x="118" y="216" text-anchor="middle">7c2e91d4</text></svg>
+        <div class="card good"><b>One</b><p>Both tries get the same ID.</p></div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="scene end" id="end">
+  <div class="words">
+    <h1 tabindex="-1">Your application shouldn’t have to answer these.</h1>
+    <p>stechak does. It’s a small service on your own servers that stores, finds, serves and deletes the files of one application. Nothing more.</p>
+    <p class="actions">
+      <a class="button light" href="../">See what it does</a>
+      <a class="button outline" href="../#pilot">Become a pilot customer</a>
+    </p>
+    <p class="again"><a href="#invoice">Start over</a></p>
+  </div>
+  <svg class="picture" viewBox="0 0 520 400" aria-hidden="true">
+    <rect y="352" width="520" height="48" fill="#4F6238"/>
+    <use href="#stone" x="14" y="187" width="124" height="165"/><use href="#stone" x="160" y="86" width="200" height="266"/><use href="#stone" x="384" y="201" width="114" height="151"/>
+    <text class="id" x="257" y="324" text-anchor="middle">0b8f6c1e</text>
+  </svg>
+</section>
+
+</main>
+
+<footer>An illustration with invented files. What stechak answers here is what it really does.</footer>
+</body>
+</html>
