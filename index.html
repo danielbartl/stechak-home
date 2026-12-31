@@ -310,6 +310,7 @@ $ curl https://files.example.com/api/v1/files/0b8f6c1e-… \
       <p>One installation serves one application. No other application can reach its files.</p>
       <dl>
         <div><dt>Company login</dt><dd>Your colleagues open the admin UI with their work account, through OpenID Connect. Your groups decide who may do what. Tried with Keycloak.</dd></div>
+        <div><dt>Virus scanning</dt><dd>Switch it on, and your own scanner checks each file during the upload, through ICAP or with ClamAV. Infected files are refused. Tried with ClamAV and the free ICAP server c-icap.</dd></div>
         <div><dt>Keys with permissions</dt><dd>Read, write, delete, manage and monitor, in any combination. Stored only as a hash.</dd></div>
         <div><dt>Marked AI agents</dt><dd>An agent gets a key of its own. The audit log shows what an agent did and what a person did.</dd></div>
         <div><dt>An audit log that stays</dt><dd>No entry is ever changed. You decide how long entries are kept.</dd></div>
@@ -446,7 +447,6 @@ $ docker compose up -d --wait
     <li><strong>Library for Java and Spring Boot</strong><span>Open source, so that a few lines are enough.</span></li>
     <li><strong>MCP server</strong><span>AI assistants store, find and read files, each step on record.</span></li>
     <li><strong>Kubernetes</strong><span>A Helm chart for the installation.</span></li>
-    <li><strong>Virus scanning</strong><span>Each file is checked during the upload, if you switch it on.</span></li>
     <li><strong>Admin UI in German</strong><span>Chosen by the language of the browser.</span></li>
   </ul>
 </section>
