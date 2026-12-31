@@ -26,6 +26,8 @@ h3 { font-size: 19px; font-weight: 600; }
 strong, dt { font-weight: 600; }
 a { color: var(--moss-dark); }
 a:hover { color: var(--ink); }
+.dark .lead a { color: var(--moss-light); }
+.dark .lead a:hover { color: var(--paper); }
 code { font: 15px var(--mono); }
 :focus-visible { outline: 3px solid var(--moss); outline-offset: 3px; }
 [hidden] { display: none; }

@@ -195,7 +195,7 @@
   <div class="wrap">
     <p class="label">REST API</p>
     <h2>Six calls. That is all your application needs.</h2>
-    <p class="lead">Plain HTTP under <code>/api/v1</code>, so any language will do. A guide and an OpenAPI description come with the package.</p>
+    <p class="lead">Plain HTTP under <code>/api/v1</code>, so any language will do. A guide and an OpenAPI description come with the package. For Java and Spring Boot, there is an <a href="https://github.com/danielbartl/stechak-client">open source library on GitHub</a>. It isn’t on Maven Central yet.</p>
     <div class="columns">
       <div>
         <div class="calls">
@@ -223,6 +223,7 @@
           <button type="button" role="tab" id="tab-search" aria-controls="api-search" aria-selected="false">Search</button>
           <button type="button" role="tab" id="tab-download" aria-controls="api-download" aria-selected="false">Download</button>
           <button type="button" role="tab" id="tab-delete" aria-controls="api-delete" aria-selected="false">Delete</button>
+          <button type="button" role="tab" id="tab-java" aria-controls="api-java" aria-selected="false">Java</button>
         </div>
         <div class="panel" role="tabpanel" id="api-upload" aria-labelledby="tab-upload">
           <p>Send a file, get its permanent ID. With an Idempotency-Key, you can repeat an upload without storing it twice.</p>
@@ -275,6 +276,19 @@ $ curl https://files.example.com/api/v1/files/0b8f6c1e-… \
 <span class="json">  "file": { "id": "0b8f6c1e-…", "status": "DELETED",</span>
 <span class="json">            "deletedAt": "2026-12-29T10:15:00Z",</span>
 <span class="json">            "deletedBy": { "name": "Invoicing", … }, … }, … }</span></pre>
+        </div>
+        <div class="panel" role="tabpanel" id="api-java" aria-labelledby="tab-java" hidden>
+          <p>With the open source library. It retries, resumes and compares the SHA-256 for you. For Spring Boot, there is a starter.</p>
+<pre>var file = stechak.store(NewFile.of(Path.of("invoice.pdf"))
+    .attribute("customer", "Atelier Kranich")
+    .idempotencyKey("invoice-2026-001"));
+
+stechak.find(Search.where("customer", "Atelier Kranich"))
+    .forEach(found -&gt; System.out.println(found.filename()));
+
+stechak.fetch(file.id(), Path.of("copy.pdf"));
+
+stechak.delete(file.id());</pre>
         </div>
       </div>
     </div>
@@ -445,7 +459,6 @@ $ docker compose up -d --wait
     <p>Ideas for after version 1.0, in no fixed order. Pilot customers have a say.</p>
   </div>
   <ul class="ideas">
-    <li><strong>Library for Java and Spring Boot</strong><span>Open source, so that a few lines are enough.</span></li>
     <li><strong>Kubernetes</strong><span>A Helm chart for the installation.</span></li>
     <li><strong>Admin UI in German</strong><span>Chosen by the language of the browser.</span></li>
   </ul>
